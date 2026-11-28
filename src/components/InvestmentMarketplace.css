@@ -1,0 +1,584 @@
+
+.investment-market {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    width: 100%;
+}
+
+.investment-heading,
+.investment-section-title,
+.investment-card-top,
+.investment-price-row,
+.investment-risk,
+.investment-actions,
+.investment-success {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.investment-heading h1 {
+    margin: 7px 0;
+    font-size: clamp(24px, 4vw, 32px);
+}
+
+.investment-heading p,
+.investment-section-title p {
+    color: var(--muted, #8996a4);
+    font-size: 13px;
+}
+
+.investment-eyebrow {
+    color: #21c78a;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.investment-demo-badge,
+.investment-category,
+.investment-simulated-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
+    border-radius: 20px;
+    color: #21c78a;
+    background: rgba(33, 199, 138, .1);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.investment-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid rgba(33, 199, 138, .25);
+    border-radius: 12px;
+    background: rgba(33, 199, 138, .06);
+    color: var(--muted, #aab5c0);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.investment-notice svg {
+    flex-shrink: 0;
+    color: #21c78a;
+}
+
+.investment-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.investment-stat,
+.investment-panel,
+.investment-card {
+    padding: 18px;
+    border: 1px solid var(--border, #263438);
+    border-radius: 14px;
+    background: var(--card, #111a1d);
+    min-width: 0;
+}
+
+.investment-stat span {
+    display: block;
+    color: var(--muted, #8996a4);
+    font-size: 12px;
+}
+
+.investment-stat strong {
+    display: block;
+    margin-top: 9px;
+    font-size: 22px;
+}
+
+.investment-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.investment-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 13px;
+    border: 1px solid var(--border, #263438);
+    border-radius: 10px;
+    background: var(--card, #111a1d);
+}
+
+.investment-search svg {
+    color: var(--muted, #8996a4);
+}
+
+.investment-search input {
+    width: 100%;
+    min-width: 0;
+    padding: 13px 0;
+    border: 0;
+    outline: 0;
+    color: var(--text, #edf3f5);
+    background: transparent;
+}
+
+.investment-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.investment-filters button {
+    padding: 9px 15px;
+    border: 1px solid var(--border, #263438);
+    border-radius: 8px;
+    color: var(--muted, #8996a4);
+    background: transparent;
+    cursor: pointer;
+}
+
+.investment-filters button.selected {
+    color: #fff;
+    background: #159b6c;
+    border-color: #159b6c;
+}
+
+.investment-section-title h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.investment-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.investment-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.investment-asset-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    color: #21c78a;
+    background: rgba(33, 199, 138, .1);
+    border-radius: 11px;
+}
+
+.investment-card h3 {
+    margin: 4px 0 0;
+    font-size: 16px;
+}
+
+.investment-symbol {
+    color: var(--muted, #8996a4);
+    font-size: 11px;
+}
+
+.investment-description {
+    min-height: 38px;
+    color: var(--muted, #8996a4);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.investment-price-row strong {
+    font-size: 20px;
+}
+
+.investment-price-row span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+}
+
+.investment-price-row .positive {
+    color: #21c78a;
+}
+
+.investment-price-row .negative {
+    color: #f07878;
+}
+
+.investment-detail,
+.investment-risk {
+    color: var(--muted, #8996a4);
+    font-size: 11px;
+}
+
+.investment-actions button {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.investment-buy,
+.investment-confirm {
+    border: 0;
+    color: white;
+    background: #159b6c;
+}
+
+.investment-buy {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.investment-sell {
+    border: 1px solid var(--border, #263438);
+    color: var(--text, #edf3f5);
+    background: transparent;
+}
+
+.investment-actions button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.investment-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.investment-empty {
+    color: var(--muted, #8996a4);
+    font-size: 13px;
+}
+
+.investment-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.investment-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 12px;
+}
+
+.investment-table th,
+.investment-table td {
+    padding: 13px 10px;
+    border-bottom: 1px solid var(--border, #263438);
+    white-space: nowrap;
+}
+
+.investment-table th {
+    color: var(--muted, #8996a4);
+    font-weight: 600;
+}
+
+.investment-table td {
+    color: var(--text, #edf3f5);
+}
+
+.investment-table td small {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted, #8996a4);
+}
+
+.investment-success {
+    padding: 13px;
+    border-radius: 9px;
+    background: rgba(33, 199, 138, .1);
+    color: #21c78a;
+    font-size: 12px;
+}
+
+.investment-success button {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.investment-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: 18px;
+    background: rgba(0, 0, 0, .7);
+}
+
+.investment-modal {
+    position: relative;
+    width: min(100%, 420px);
+    padding: 25px;
+    border: 1px solid var(--border, #263438);
+    border-radius: 16px;
+    background: var(--card, #111a1d);
+    color: var(--text, #edf3f5);
+}
+
+.investment-modal h2 {
+    margin: 9px 0;
+}
+
+.investment-modal p {
+    color: var(--muted, #8996a4);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.investment-modal label {
+    display: block;
+    margin: 20px 0 8px;
+    font-size: 12px;
+}
+
+.investment-modal input {
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+    border: 1px solid var(--border, #263438);
+    border-radius: 8px;
+    color: var(--text, #edf3f5);
+    background: transparent;
+}
+
+.investment-modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    border: 0;
+    color: var(--text, #edf3f5);
+    background: transparent;
+    cursor: pointer;
+}
+
+.investment-order-summary {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    margin: 18px 0;
+    font-size: 12px;
+}
+
+.investment-order-summary span {
+    color: var(--muted, #8996a4);
+}
+
+.investment-confirm {
+    width: 100%;
+    padding: 13px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.investment-error {
+    color: #f07878 !important;
+}
+
+.investment-modal-note {
+    margin-bottom: 0;
+}
+
+@media (max-width: 900px) {
+    .investment-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .investment-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .investment-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .investment-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .investment-stat {
+        padding: 14px;
+    }
+}
+
+/* =========================================
+   CPAY INVESTMENT MARKETPLACE
+   REFINED LIGHT AND DARK THEME COLOURS
+========================================= */
+
+/* DARK MODE */
+html[data-theme="dark"] .investment-market {
+    --investment-surface: #1B2926;
+    --investment-surface-raised: #22332F;
+    --investment-input: #15221F;
+    --investment-border: #354840;
+    --investment-text: #F1F6F3;
+    --investment-muted: #A9BBB2;
+    --investment-placeholder: #84978E;
+}
+
+/* LIGHT MODE */
+html[data-theme="light"] .investment-market {
+    --investment-surface: #FFFFFF;
+    --investment-surface-raised: #F3F7F4;
+    --investment-input: #F7FAF8;
+    --investment-border: #DCE6E0;
+    --investment-text: #1C2B25;
+    --investment-muted: #607168;
+    --investment-placeholder: #84938B;
+}
+
+/* MAIN MARKETPLACE TEXT */
+.investment-market {
+    color: var(--investment-text, #F1F6F3);
+}
+
+/* SUMMARY CARDS, ASSET CARDS AND PANELS */
+.investment-market .investment-stat,
+.investment-market .investment-panel,
+.investment-market .investment-card {
+    background: var(--investment-surface, #1B2926);
+    border: 1px solid var(--investment-border, #354840);
+    color: var(--investment-text, #F1F6F3);
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+/* CARD HEADINGS AND IMPORTANT VALUES */
+.investment-market .investment-stat strong,
+.investment-market .investment-card h3,
+.investment-market .investment-price-row strong,
+.investment-market .investment-section-title h2 {
+    color: var(--investment-text, #F1F6F3);
+}
+
+/* SECONDARY TEXT */
+.investment-market .investment-stat span,
+.investment-market .investment-heading p,
+.investment-market .investment-section-title p,
+.investment-market .investment-symbol,
+.investment-market .investment-description,
+.investment-market .investment-detail,
+.investment-market .investment-risk,
+.investment-market .investment-empty,
+.investment-market .investment-table th,
+.investment-market .investment-table td small {
+    color: var(--investment-muted, #A9BBB2);
+}
+
+/* SEARCH BOX */
+.investment-market .investment-search {
+    background: var(--investment-input, #15221F);
+    border-color: var(--investment-border, #354840);
+}
+
+.investment-market .investment-search input {
+    color: var(--investment-text, #F1F6F3);
+}
+
+.investment-market .investment-search input::placeholder {
+    color: var(--investment-placeholder, #84978E);
+    opacity: 1;
+}
+
+/* CATEGORY FILTERS */
+.investment-market .investment-filters button {
+    color: var(--investment-muted, #A9BBB2);
+    border-color: var(--investment-border, #354840);
+    background: var(--investment-surface-raised, #22332F);
+}
+
+.investment-market .investment-filters button:hover {
+    border-color: #159B6C;
+    color: #159B6C;
+}
+
+.investment-market .investment-filters button.selected {
+    color: #FFFFFF;
+    background: #159B6C;
+    border-color: #159B6C;
+}
+
+/* ASSET ICON BACKGROUNDS */
+.investment-market .investment-asset-icon {
+    background: rgba(33, 199, 138, 0.14);
+    color: #21C78A;
+}
+
+/* SELL BUTTON */
+.investment-market .investment-sell {
+    color: var(--investment-text, #F1F6F3);
+    border-color: var(--investment-border, #354840);
+    background: var(--investment-surface-raised, #22332F);
+}
+
+.investment-market .investment-sell:hover:not(:disabled) {
+    border-color: #159B6C;
+    color: #159B6C;
+}
+
+/* INVESTMENT TABLE */
+.investment-market .investment-table th,
+.investment-market .investment-table td {
+    border-bottom-color: var(--investment-border, #354840);
+}
+
+.investment-market .investment-table td {
+    color: var(--investment-text, #F1F6F3);
+}
+
+/* MODAL */
+.investment-market .investment-modal {
+    background: var(--investment-surface, #1B2926);
+    border-color: var(--investment-border, #354840);
+    color: var(--investment-text, #F1F6F3);
+}
+
+.investment-market .investment-modal h2,
+.investment-market .investment-modal label {
+    color: var(--investment-text, #F1F6F3);
+}
+
+.investment-market .investment-modal p {
+    color: var(--investment-muted, #A9BBB2);
+}
+
+.investment-market .investment-modal input {
+    background: var(--investment-input, #15221F);
+    border-color: var(--investment-border, #354840);
+    color: var(--investment-text, #F1F6F3);
+}
+
+.investment-market .investment-modal input::placeholder {
+    color: var(--investment-placeholder, #84978E);
+}
+
+/* INVESTMENT SUCCESS MESSAGE */
+.investment-market .investment-success {
+    background: rgba(33, 199, 138, 0.12);
+    color: #21C78A;
+}
+
+/* ACCESSIBILITY: VISIBLE KEYBOARD FOCUS */
+.investment-market button:focus-visible,
+.investment-market input:focus-visible {
+    outline: 2px solid #21C78A;
+    outline-offset: 3px;
+}

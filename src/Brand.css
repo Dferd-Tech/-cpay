@@ -1,0 +1,23 @@
+
+.cpay-brand {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: fit-content;
+}
+
+.cpay-brand-icon {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    display: block;
+}
+
+.cpay-brand-name {
+    color: #075C3C;
+    font-size: 29px;
+    font-weight: 800;
+    font-style: normal;
+    letter-spacing: -1px;
+    line-height: 1;
+}
