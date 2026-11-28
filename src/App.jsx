@@ -1,3 +1,4 @@
+
 import SendSol from "./components/SendSol.jsx";
 import Brand from "./Brand";
 import { useEffect, useMemo, useState } from "react";
@@ -22,6 +23,7 @@ import AuthPage from "./AuthPage";
 import { useAuth } from "./AuthContext";
 import WalletConnect from "./components/WalletConnect";
 import CPayPay from "./components/CPayPay";
+import AIResearch from "./components/AIResearch";
 
 
 const assets = [
@@ -61,7 +63,7 @@ const settlement = [
 
 
 function Dashboard({ user, onSignOut }) {
-    const [theme, setTheme] = useState(() => {
+  const [theme, setTheme] = useState(() => {
     const savedTheme = localStorage.getItem("cpay-theme");
     return savedTheme === "light" ? "light" : "dark";
   });
@@ -70,6 +72,7 @@ function Dashboard({ user, onSignOut }) {
     document.documentElement.setAttribute("data-theme", theme);
     localStorage.setItem("cpay-theme", theme);
   }, [theme]);
+
   const [active, setActive] = useState("Overview");
   const [hidden, setHidden] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -142,7 +145,8 @@ function Dashboard({ user, onSignOut }) {
           { name: "Portfolio", icon: ChartNoAxesCombined },
           { name: "Investments", icon: ChartNoAxesCombined },
           { name: "Wallet", icon: Wallet },
-          { name: "Transactions", icon: ArrowLeftRight }
+          { name: "Transactions", icon: ArrowLeftRight },
+          { name: "AI Research", icon: Activity }
         ].map(item => (
           <button
             key={item.name}
@@ -249,22 +253,23 @@ function Dashboard({ user, onSignOut }) {
       <div className="topbar-actions">
         <NetworkSelector />
         <button
-  type="button"
-  className="theme-toggle"
-  onClick={() =>
-    setTheme(current => current === "dark" ? "light" : "dark")
-  }
-  title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-  aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
->
-  {theme === "dark" ? (
-    <Sun size={17} />
-  ) : (
-    <Moon size={17} />
-  )}
+          type="button"
+          className="theme-toggle"
+          onClick={() =>
+            setTheme(current => current === "dark" ? "light" : "dark")
+          }
+          title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+          aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+        >
+          {theme === "dark" ? (
+            <Sun size={17} />
+          ) : (
+            <Moon size={17} />
+          )}
 
-  <span>{theme === "dark" ? "Light mode" : "Dark mode"}</span>
-</button>
+          <span>{theme === "dark" ? "Light mode" : "Dark mode"}</span>
+        </button>
+
         <div className="sandbox-pill">
           <span /> Sandbox environment
         </div>
@@ -429,21 +434,21 @@ function Dashboard({ user, onSignOut }) {
                   axisLine={false}
                   tickLine={false}
                   tick={{
-    fill: theme === "light" ? "#64748b" : "#82909D",
-    fontSize: 11
-}}
+                    fill: theme === "light" ? "#64748b" : "#82909D",
+                    fontSize: 11
+                  }}
                 />
 
                 <Tooltip
                   formatter={v => money(v)}
-                 contentStyle={{
-    background: theme === "light" ? "#ffffff" : "#15212B",
-    color: theme === "light" ? "#172033" : "#edf3f5",
-    border: theme === "light"
-        ? "1px solid #e5eaf0"
-        : "1px solid #293846",
-    borderRadius: 10
-}}
+                  contentStyle={{
+                    background: theme === "light" ? "#ffffff" : "#15212B",
+                    color: theme === "light" ? "#172033" : "#edf3f5",
+                    border: theme === "light"
+                      ? "1px solid #e5eaf0"
+                      : "1px solid #293846",
+                    borderRadius: 10
+                  }}
                 />
 
                 <Area
@@ -627,7 +632,8 @@ function Dashboard({ user, onSignOut }) {
         title="Wallet"
         subtitle="Manage your digital asset addresses and transfers."
       />
-            <section className="panel" style={{ marginBottom: "20px" }}>
+
+      <section className="panel" style={{ marginBottom: "20px" }}>
         <div className="panel-heading">
           <div>
             <h3>Connect Solana Wallet</h3>
@@ -648,7 +654,7 @@ function Dashboard({ user, onSignOut }) {
       <TransactionHistory />
 
 
-<div className="wallet-grid">
+      <div className="wallet-grid">
 
         <div className="panel wallet-balance">
 
@@ -952,6 +958,7 @@ function Dashboard({ user, onSignOut }) {
     Investments: investments,
     Wallet: wallet,
     Transactions: txPage,
+    "AI Research": <AIResearch />,
     Security: security,
     Settings: settings
   };
