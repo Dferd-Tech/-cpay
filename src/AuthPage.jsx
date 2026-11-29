@@ -1,3 +1,4 @@
+
 import Brand from "./Brand";
 import { useState } from "react";
 import {
@@ -10,6 +11,7 @@ import {
     ShieldCheck
 } from "lucide-react";
 import { supabase } from "./supabase";
+import "./AuthPage.css";
 
 export default function AuthPage() {
     const [mode, setMode] = useState("login");
@@ -50,7 +52,9 @@ export default function AuthPage() {
                 if (data.session) {
                     setMessage("Account created successfully. Welcome to CPAY!");
                 } else {
-                    setMessage("Account created. Please check your email to verify your account before logging in.");
+                    setMessage(
+                        "Account created. Please check your email to verify your account before logging in."
+                    );
                     setMode("login");
                 }
             } else {
@@ -68,23 +72,33 @@ export default function AuthPage() {
         }
     };
 
+    const switchMode = (nextMode) => {
+        setMode(nextMode);
+        setError("");
+        setMessage("");
+    };
+
     return (
-        <div className="auth-screen">
+        <main className="auth-screen">
             <div className="auth-card">
+
                 <div className="auth-brand">
-    <Brand />
-</div>
+                    <Brand />
+                </div>
 
                 <div className="auth-security">
-                    <ShieldCheck size={15} />
-                    Secure digital finance workspace
+                    <ShieldCheck size={16} />
+                    <span>Secure digital finance workspace</span>
                 </div>
 
                 <div className="auth-heading">
                     <h1>
-                        {mode === "login" ? "Welcome back" : "Create your account"}
+                        {mode === "login"
+                            ? "Welcome back"
+                            : "Create your account"}
                         <span className="accent">.</span>
                     </h1>
+
                     <p>
                         {mode === "login"
                             ? "Sign in to access your CPAY workspace."
@@ -96,33 +110,29 @@ export default function AuthPage() {
                     <button
                         type="button"
                         className={mode === "login" ? "selected" : ""}
-                        onClick={() => {
-                            setMode("login");
-                            setError("");
-                            setMessage("");
-                        }}
+                        onClick={() => switchMode("login")}
                     >
                         Login
                     </button>
+
                     <button
                         type="button"
                         className={mode === "register" ? "selected" : ""}
-                        onClick={() => {
-                            setMode("register");
-                            setError("");
-                            setMessage("");
-                        }}
+                        onClick={() => switchMode("register")}
                     >
                         Create account
                     </button>
                 </div>
 
                 <form onSubmit={handleSubmit} className="auth-form">
+
                     {mode === "register" && (
                         <label>
                             Full name
+
                             <div className="auth-input-wrap">
                                 <UserRound size={18} />
+
                                 <input
                                     type="text"
                                     placeholder="Enter your full name"
@@ -136,8 +146,10 @@ export default function AuthPage() {
 
                     <label>
                         Email address
+
                         <div className="auth-input-wrap">
                             <Mail size={18} />
+
                             <input
                                 type="email"
                                 placeholder="you@example.com"
@@ -150,8 +162,10 @@ export default function AuthPage() {
 
                     <label>
                         Password
+
                         <div className="auth-input-wrap">
                             <LockKeyhole size={18} />
+
                             <input
                                 type={showPassword ? "text" : "password"}
                                 placeholder="Enter your password"
@@ -160,47 +174,76 @@ export default function AuthPage() {
                                 minLength={8}
                                 required
                             />
+
                             <button
                                 type="button"
                                 className="auth-eye-button"
                                 onClick={() => setShowPassword(!showPassword)}
-                                aria-label={showPassword ? "Hide password" : "Show password"}
+                                aria-label={
+                                    showPassword ? "Hide password" : "Show password"
+                                }
                             >
-                                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                                {showPassword
+                                    ? <EyeOff size={18} />
+                                    : <Eye size={18} />}
                             </button>
                         </div>
                     </label>
 
-                    {error && <div className="auth-message error">{error}</div>}
-                    {message && <div className="auth-message success">{message}</div>}
+                    {error && (
+                        <div className="auth-message error" role="alert">
+                            {error}
+                        </div>
+                    )}
 
-                    <button className="auth-submit" type="submit" disabled={loading}>
-                        {loading
-                            ? "Please wait..."
-                            : mode === "login" ? "Sign in to CPAY" : "Create CPAY account"}
-                        {!loading && <ArrowRight size={18} />}
+                    {message && (
+                        <div className="auth-message success" role="status">
+                            {message}
+                        </div>
+                    )}
+
+                    <button
+                        className="auth-submit"
+                        type="submit"
+                        disabled={loading}
+                    >
+                        <span>
+                            {loading
+                                ? "Please wait..."
+                                : mode === "login"
+                                    ? "Sign in to CPAY"
+                                    : "Create CPAY account"}
+                        </span>
+
+                        {!loading && <ArrowRight size={19} />}
                     </button>
                 </form>
 
                 <p className="auth-switch">
-                    {mode === "login" ? "New to CPAY?" : "Already have an account?"}
+                    {mode === "login"
+                        ? "New to CPAY?"
+                        : "Already have an account?"}
+
                     <button
                         type="button"
-                        onClick={() => {
-                            setMode(mode === "login" ? "register" : "login");
-                            setError("");
-                            setMessage("");
-                        }}
+                        onClick={() =>
+                            switchMode(mode === "login" ? "register" : "login")
+                        }
                     >
-                        {mode === "login" ? "Create an account" : "Sign in"}
+                        {mode === "login"
+                            ? "Create an account"
+                            : "Sign in"}
                     </button>
                 </p>
 
                 <div className="auth-footer">
-                    <LockKeyhole size={13} />
-                    Your authentication is managed securely by Supabase.
+                    <LockKeyhole size={14} />
+                    <span>
+                        Your authentication is managed securely by Supabase.
+                    </span>
                 </div>
+
             </div>
-        </div>
+        </main>
     );
 }

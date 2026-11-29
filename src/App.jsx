@@ -1,4 +1,4 @@
-
+import PollarStatus from "./components/PollarStatus";
 import SendSol from "./components/SendSol.jsx";
 import Brand from "./Brand";
 import { useEffect, useMemo, useState } from "react";
@@ -649,6 +649,7 @@ function Dashboard({ user, onSignOut }) {
           <span className="status-badge success">Solana Devnet</span>
         </div>
         <WalletConnect />
+        <PollarStatus />
       </section>
 
       <CPayPay />
