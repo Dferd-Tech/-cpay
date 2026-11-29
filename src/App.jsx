@@ -24,7 +24,7 @@ import { useAuth } from "./AuthContext";
 import WalletConnect from "./components/WalletConnect";
 import CPayPay from "./components/CPayPay";
 import AIResearch from "./components/AIResearch";
-
+import VoiceAI from "./components/VoiceAI";
 
 const assets = [
   { name: "US Dollar", symbol: "USD", amount: "12,400.00", value: 12400, change: "+0.00%", holder: "Meridian Bank", icon: CircleDollarSign, type: "Cash" },
@@ -60,7 +60,6 @@ const settlement = [
   ["Token minted on-chain", "4 of 12 confirmations", "Processing"],
   ["Settled", "CPAY ledger", "Pending"]
 ];
-
 
 function Dashboard({ user, onSignOut }) {
   const [theme, setTheme] = useState(() => {
@@ -118,11 +117,9 @@ function Dashboard({ user, onSignOut }) {
     }
   };
 
-
   // SIDEBAR
   const sidebar = (
     <aside className={`sidebar ${mobileOpen ? "sidebar-open" : ""}`}>
-
       <div className="brand">
         <div className="sidebar-logo">
           <Brand />
@@ -146,7 +143,8 @@ function Dashboard({ user, onSignOut }) {
           { name: "Investments", icon: ChartNoAxesCombined },
           { name: "Wallet", icon: Wallet },
           { name: "Transactions", icon: ArrowLeftRight },
-          { name: "AI Research", icon: Activity }
+          { name: "AI Research", icon: Activity },
+          { name: "Voice AI", icon: Activity }
         ].map(item => (
           <button
             key={item.name}
@@ -185,7 +183,6 @@ function Dashboard({ user, onSignOut }) {
       </nav>
 
       <div className="sidebar-bottom">
-
         <div className="help-card">
           <div className="help-icon">
             <ShieldCheck size={20} />
@@ -202,9 +199,7 @@ function Dashboard({ user, onSignOut }) {
           </button>
         </div>
 
-        {/* USER PROFILE */}
         <div className="profile">
-
           <div className="avatar">
             {(user?.user_metadata?.full_name || user?.email || "CP")
               .slice(0, 2)
@@ -227,18 +222,14 @@ function Dashboard({ user, onSignOut }) {
           >
             <LogOut size={17} />
           </button>
-
         </div>
-
       </div>
     </aside>
   );
 
-
   // TOP NAVIGATION
   const header = (
     <header className="topbar">
-
       <button
         className="mobile-menu"
         onClick={() => setMobileOpen(true)}
@@ -252,6 +243,7 @@ function Dashboard({ user, onSignOut }) {
 
       <div className="topbar-actions">
         <NetworkSelector />
+
         <button
           type="button"
           className="theme-toggle"
@@ -285,15 +277,12 @@ function Dashboard({ user, onSignOut }) {
             .toUpperCase()}
         </div>
       </div>
-
     </header>
   );
-
 
   // OVERVIEW PAGE
   const overview = (
     <>
-
       <div className="welcome-row">
         <div>
           <div className="eyebrow">
@@ -317,9 +306,7 @@ function Dashboard({ user, onSignOut }) {
         </button>
       </div>
 
-
       <div className="stats-grid">
-
         <div className="balance-card">
           <div className="card-top">
             <span>Total net worth</span>
@@ -344,7 +331,6 @@ function Dashboard({ user, onSignOut }) {
             <span>USD <ChevronDown size={13} /></span>
           </div>
         </div>
-
 
         {[
           {
@@ -381,14 +367,10 @@ function Dashboard({ user, onSignOut }) {
             <small>{card.sub}</small>
           </div>
         ))}
-
       </div>
 
-
       <div className="content-grid">
-
         <section className="panel chart-panel">
-
           <div className="panel-heading">
             <div>
               <h3>Portfolio performance</h3>
@@ -461,12 +443,9 @@ function Dashboard({ user, onSignOut }) {
               </AreaChart>
             </ResponsiveContainer>
           </div>
-
         </section>
 
-
         <section className="panel allocation-panel">
-
           <div className="panel-heading">
             <div>
               <h3>Asset allocation</h3>
@@ -480,7 +459,6 @@ function Dashboard({ user, onSignOut }) {
             { name: "Securities", amount: 16179, percent: 33.5, color: "#9D83F6" }
           ].map(a => (
             <div className="allocation-item" key={a.name}>
-
               <div className="allocation-title">
                 <span>
                   <i style={{ background: a.color }} />
@@ -500,17 +478,12 @@ function Dashboard({ user, onSignOut }) {
               </div>
 
               <small>{money(a.amount)}</small>
-
             </div>
           ))}
-
         </section>
-
       </div>
 
-
       <section className="panel assets-panel">
-
         <div className="panel-heading">
           <div>
             <h3>Your assets</h3>
@@ -526,12 +499,57 @@ function Dashboard({ user, onSignOut }) {
         </div>
 
         <AssetRows items={assets.slice(0, 4)} money={money} />
-
       </section>
 
+      {/* UPCOMING INTEGRATIONS */}
+      <section className="panel">
+        <div className="panel-heading">
+          <div>
+            <h3>Upcoming integrations</h3>
+            <p>New capabilities coming to the CPAY ecosystem.</p>
+          </div>
+
+          <span className="status-badge warning">Coming Soon</span>
+        </div>
+
+        <div className="security-grid">
+          <div className="panel security-item">
+            <div className="stat-icon green">
+              <Activity size={22} />
+            </div>
+
+            <h3>ElevenLabs Voice AI</h3>
+
+            <p>
+              AI-powered voice interaction and intelligent
+              voice assistance within the CPAY ecosystem.
+            </p>
+
+            <span className="status-badge warning">
+              Integration in progress
+            </span>
+          </div>
+
+          <div className="panel security-item">
+            <div className="stat-icon green">
+              <CircleDollarSign size={22} />
+            </div>
+
+            <h3>Pollar Payments</h3>
+
+            <p>
+              Payment processing and checkout capabilities
+              through the planned Pollar.xyz integration.
+            </p>
+
+            <span className="status-badge warning">
+              Awaiting developer access
+            </span>
+          </div>
+        </div>
+      </section>
 
       <section className="panel">
-
         <div className="panel-heading">
           <div>
             <h3>Recent transactions</h3>
@@ -547,17 +565,13 @@ function Dashboard({ user, onSignOut }) {
         </div>
 
         <TransactionRows />
-
       </section>
-
     </>
   );
-
 
   // PORTFOLIO PAGE
   const portfolio = (
     <>
-
       <PageHeading
         title="Your portfolio"
         subtitle="All your assets, in one consolidated view."
@@ -565,7 +579,6 @@ function Dashboard({ user, onSignOut }) {
 
       <div className="stats-grid single-stat">
         <div className="balance-card">
-
           <div className="card-top">
             <span>Total portfolio value</span>
             <Eye size={18} />
@@ -577,13 +590,10 @@ function Dashboard({ user, onSignOut }) {
             <span>↑ 2.84%</span>
             <small>vs. last month</small>
           </div>
-
         </div>
       </div>
 
-
       <section className="panel">
-
         <div className="panel-heading">
           <div>
             <h3>Asset positions</h3>
@@ -604,12 +614,9 @@ function Dashboard({ user, onSignOut }) {
         </div>
 
         <AssetRows items={filteredAssets} money={money} />
-
       </section>
-
     </>
   );
-
 
   // INVESTMENTS PAGE
   const investments = (
@@ -623,11 +630,9 @@ function Dashboard({ user, onSignOut }) {
     </>
   );
 
-
   // WALLET PAGE
   const wallet = (
     <>
-
       <PageHeading
         title="Wallet"
         subtitle="Manage your digital asset addresses and transfers."
@@ -646,18 +651,14 @@ function Dashboard({ user, onSignOut }) {
         <WalletConnect />
       </section>
 
-      {/* CPAY PAY - QR PAYMENT REQUEST */}
       <CPayPay />
 
       <SendSol />
 
       <TransactionHistory />
 
-
       <div className="wallet-grid">
-
         <div className="panel wallet-balance">
-
           <div className="stat-icon green">
             <Wallet />
           </div>
@@ -683,12 +684,9 @@ function Dashboard({ user, onSignOut }) {
               <ArrowUpRight size={16} /> Send
             </button>
           </div>
-
         </div>
 
-
         <div className="panel">
-
           <div className="panel-heading">
             <div>
               <h3>Wallet address</h3>
@@ -743,26 +741,20 @@ function Dashboard({ user, onSignOut }) {
               }
             </div>
           )}
-
         </div>
-
       </div>
-
     </>
   );
-
 
   // TRANSACTIONS PAGE
   const txPage = (
     <>
-
       <PageHeading
         title="Transactions"
         subtitle="Follow every order from placement to settlement."
       />
 
       <section className="panel">
-
         <div className="panel-heading">
           <div>
             <h3>Transaction history</h3>
@@ -778,12 +770,9 @@ function Dashboard({ user, onSignOut }) {
         </div>
 
         <TransactionRows />
-
       </section>
 
-
       <section className="panel settlement-panel">
-
         <div className="panel-heading">
           <div>
             <h3>Settlement tracker</h3>
@@ -798,7 +787,6 @@ function Dashboard({ user, onSignOut }) {
         <div className="timeline">
           {settlement.map((s, i) => (
             <div className="timeline-item" key={s[0]}>
-
               <div className={`timeline-marker ${i < 4 ? "complete" : i === 4 ? "current" : ""}`}>
                 {i < 4
                   ? <CheckCircle2 size={15} />
@@ -814,28 +802,22 @@ function Dashboard({ user, onSignOut }) {
               </div>
 
               <small>{s[2]}</small>
-
             </div>
           ))}
         </div>
-
       </section>
-
     </>
   );
-
 
   // SECURITY PAGE
   const security = (
     <>
-
       <PageHeading
         title="Security centre"
         subtitle="Transparency and protection for your account."
       />
 
       <div className="security-score">
-
         <div className="stat-icon green">
           <ShieldCheck />
         </div>
@@ -847,12 +829,9 @@ function Dashboard({ user, onSignOut }) {
         </div>
 
         <span className="status-badge success">Demo</span>
-
       </div>
 
-
       <div className="security-grid">
-
         {[
           [
             "Two-factor authentication",
@@ -876,7 +855,6 @@ function Dashboard({ user, onSignOut }) {
           ]
         ].map(item => (
           <div className="panel security-item" key={item[0]}>
-
             <div className="stat-icon green">
               <LockKeyhole />
             </div>
@@ -888,27 +866,21 @@ function Dashboard({ user, onSignOut }) {
             <span className="status-badge success">
               {item[2]}
             </span>
-
           </div>
         ))}
-
       </div>
-
     </>
   );
-
 
   // SETTINGS PAGE
   const settings = (
     <>
-
       <PageHeading
         title="Settings"
         subtitle="Manage your CPAY profile and preferences."
       />
 
       <section className="panel settings-panel">
-
         <h3>Profile information</h3>
 
         <label>
@@ -944,12 +916,9 @@ function Dashboard({ user, onSignOut }) {
         >
           Save changes
         </button>
-
       </section>
-
     </>
   );
-
 
   // PAGE ROUTING
   const pages = {
@@ -959,14 +928,13 @@ function Dashboard({ user, onSignOut }) {
     Wallet: wallet,
     Transactions: txPage,
     "AI Research": <AIResearch />,
+    "Voice AI": <VoiceAI />,
     Security: security,
     Settings: settings
   };
 
-
   return (
     <div className="app-shell">
-
       {sidebar}
 
       {mobileOpen && (
@@ -977,11 +945,9 @@ function Dashboard({ user, onSignOut }) {
       )}
 
       <main className="main-area">
-
         {header}
 
         <div className="page-content">
-
           <div className="sandbox-notice">
             <ShieldCheck size={16} />
 
@@ -997,21 +963,16 @@ function Dashboard({ user, onSignOut }) {
             <span>© 2026 CPAY. All rights reserved.</span>
             <span>Sandbox prototype · Built for transparency.</span>
           </footer>
-
         </div>
-
       </main>
-
     </div>
   );
 }
-
 
 // PAGE HEADING
 function PageHeading({ title, subtitle }) {
   return (
     <div className="welcome-row page-heading">
-
       <div>
         <div className="eyebrow">CPAY WORKSPACE</div>
 
@@ -1021,19 +982,15 @@ function PageHeading({ title, subtitle }) {
 
         <p>{subtitle}</p>
       </div>
-
     </div>
   );
 }
-
 
 // ASSET TABLE
 function AssetRows({ items, money }) {
   return (
     <div className="table-scroll">
-
       <table>
-
         <thead>
           <tr>
             <th>ASSET</th>
@@ -1046,10 +1003,8 @@ function AssetRows({ items, money }) {
         <tbody>
           {items.map(a => (
             <tr key={a.symbol}>
-
               <td>
                 <div className="asset-name">
-
                   <div className="asset-icon">
                     <a.icon size={18} />
                   </div>
@@ -1058,7 +1013,6 @@ function AssetRows({ items, money }) {
                     <strong>{a.name}</strong>
                     <small>{a.symbol}</small>
                   </div>
-
                 </div>
               </td>
 
@@ -1071,25 +1025,19 @@ function AssetRows({ items, money }) {
               <td className={a.change.startsWith("-") ? "negative" : "positive"}>
                 {a.change}
               </td>
-
             </tr>
           ))}
         </tbody>
-
       </table>
-
     </div>
   );
 }
-
 
 // TRANSACTION TABLE
 function TransactionRows() {
   return (
     <div className="table-scroll">
-
       <table>
-
         <thead>
           <tr>
             <th>TRANSACTION</th>
@@ -1103,16 +1051,13 @@ function TransactionRows() {
         <tbody>
           {transactions.map((t, i) => (
             <tr key={i}>
-
               <td>
                 <div className="transaction-name">
-
                   <div className="transaction-icon">
                     <ArrowLeftRight size={16} />
                   </div>
 
                   <strong>{t.name}</strong>
-
                 </div>
               </td>
 
@@ -1127,17 +1072,13 @@ function TransactionRows() {
                   {t.status}
                 </span>
               </td>
-
             </tr>
           ))}
         </tbody>
-
       </table>
-
     </div>
   );
 }
-
 
 // MAIN APPLICATION
 function App() {
