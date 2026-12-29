@@ -8,9 +8,12 @@ import {
     LockKeyhole,
     Mail,
     UserRound,
-    ShieldCheck
+    ShieldCheck,
+    Fingerprint
 } from "lucide-react";
+
 import { supabase } from "./supabase";
+import { authenticateWithPi } from "./lib/pi";
 import "./AuthPage.css";
 
 export default function AuthPage() {
@@ -36,7 +39,9 @@ export default function AuthPage() {
                 }
 
                 if (password.length < 8) {
-                    throw new Error("Password must contain at least 8 characters.");
+                    throw new Error(
+                        "Password must contain at least 8 characters."
+                    );
                 }
 
                 const { data, error } = await supabase.auth.signUp({
@@ -50,7 +55,9 @@ export default function AuthPage() {
                 if (error) throw error;
 
                 if (data.session) {
-                    setMessage("Account created successfully. Welcome to CPAY!");
+                    setMessage(
+                        "Account created successfully. Welcome to CPAY!"
+                    );
                 } else {
                     setMessage(
                         "Account created. Please check your email to verify your account before logging in."
@@ -58,15 +65,86 @@ export default function AuthPage() {
                     setMode("login");
                 }
             } else {
-                const { error } = await supabase.auth.signInWithPassword({
-                    email: email.trim(),
-                    password
-                });
+                const { error } =
+                    await supabase.auth.signInWithPassword({
+                        email: email.trim(),
+                        password
+                    });
 
                 if (error) throw error;
             }
         } catch (err) {
-            setError(err.message || "Authentication failed. Please try again.");
+            setError(
+                err.message ||
+                "Authentication failed. Please try again."
+            );
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const handlePiLogin = async () => {
+        setError("");
+        setMessage("");
+        setLoading(true);
+
+        try {
+            // 1. Authenticate the Pioneer through the Pi SDK.
+            const authentication = await authenticateWithPi();
+
+            // 2. Send the access token to the CPAY backend.
+            const response = await fetch("/api/pi-auth", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    accessToken: authentication.accessToken
+                })
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(
+                    result.error ||
+                    "CPAY could not verify your Pi account."
+                );
+            }
+
+            // 3. Validate the one-time Supabase token.
+            if (
+                typeof result.token_hash !== "string" ||
+                !result.token_hash
+            ) {
+                throw new Error(
+                    "The server did not return a valid sign-in token."
+                );
+            }
+
+            // 4. Exchange it for a real Supabase session.
+            const { data, error } = await supabase.auth.verifyOtp({
+                token_hash: result.token_hash,
+                type: "magiclink"
+            });
+
+            if (error) throw error;
+
+            if (!data?.session || !data?.user) {
+                throw new Error(
+                    "Supabase did not establish an authenticated session."
+                );
+            }
+
+            // AuthContext detects the new session automatically.
+
+        } catch (err) {
+            console.error("CPAY Pi login error:", err);
+
+            setError(
+                err.message ||
+                "Pi Sign-In failed. Please try again."
+            );
         } finally {
             setLoading(false);
         }
@@ -137,7 +215,9 @@ export default function AuthPage() {
                                     type="text"
                                     placeholder="Enter your full name"
                                     value={fullName}
-                                    onChange={(e) => setFullName(e.target.value)}
+                                    onChange={(e) =>
+                                        setFullName(e.target.value)
+                                    }
                                     required
                                 />
                             </div>
@@ -154,7 +234,9 @@ export default function AuthPage() {
                                 type="email"
                                 placeholder="you@example.com"
                                 value={email}
-                                onChange={(e) => setEmail(e.target.value)}
+                                onChange={(e) =>
+                                    setEmail(e.target.value)
+                                }
                                 required
                             />
                         </div>
@@ -170,7 +252,9 @@ export default function AuthPage() {
                                 type={showPassword ? "text" : "password"}
                                 placeholder="Enter your password"
                                 value={password}
-                                onChange={(e) => setPassword(e.target.value)}
+                                onChange={(e) =>
+                                    setPassword(e.target.value)
+                                }
                                 minLength={8}
                                 required
                             />
@@ -178,9 +262,13 @@ export default function AuthPage() {
                             <button
                                 type="button"
                                 className="auth-eye-button"
-                                onClick={() => setShowPassword(!showPassword)}
+                                onClick={() =>
+                                    setShowPassword(!showPassword)
+                                }
                                 aria-label={
-                                    showPassword ? "Hide password" : "Show password"
+                                    showPassword
+                                        ? "Hide password"
+                                        : "Show password"
                                 }
                             >
                                 {showPassword
@@ -191,13 +279,19 @@ export default function AuthPage() {
                     </label>
 
                     {error && (
-                        <div className="auth-message error" role="alert">
+                        <div
+                            className="auth-message error"
+                            role="alert"
+                        >
                             {error}
                         </div>
                     )}
 
                     {message && (
-                        <div className="auth-message success" role="status">
+                        <div
+                            className="auth-message success"
+                            role="status"
+                        >
                             {message}
                         </div>
                     )}
@@ -219,6 +313,30 @@ export default function AuthPage() {
                     </button>
                 </form>
 
+                <div className="auth-divider">
+                    <span>OR</span>
+                </div>
+
+                <button
+                    type="button"
+                    className="pi-auth-button"
+                    onClick={handlePiLogin}
+                    disabled={loading}
+                >
+                    <Fingerprint size={19} />
+
+                    <span>
+                        {loading
+                            ? "Connecting..."
+                            : "Continue with Pi Network"}
+                    </span>
+                </button>
+
+                <p className="pi-auth-note">
+                    Sign in securely using your Pi Network account.
+                    New Pi users will have a CPAY account created automatically.
+                </p>
+
                 <p className="auth-switch">
                     {mode === "login"
                         ? "New to CPAY?"
@@ -227,7 +345,9 @@ export default function AuthPage() {
                     <button
                         type="button"
                         onClick={() =>
-                            switchMode(mode === "login" ? "register" : "login")
+                            switchMode(
+                                mode === "login" ? "register" : "login"
+                            )
                         }
                     >
                         {mode === "login"
