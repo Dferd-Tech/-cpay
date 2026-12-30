@@ -75,6 +75,7 @@ function Dashboard({ user, onSignOut }) {
   const [active, setActive] = useState("Overview");
   const [hidden, setHidden] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const [filter, setFilter] = useState("All");
   const [address, setAddress] = useState("");
   const [checkedAddress, setCheckedAddress] = useState(false);
@@ -271,11 +272,43 @@ function Dashboard({ user, onSignOut }) {
           <i />
         </button>
 
-        <div className="top-avatar">
-          {(user?.user_metadata?.full_name || user?.email || "DF")
-            .slice(0, 2)
-            .toUpperCase()}
-        </div>
+       <div className="account-menu">
+  <button
+    type="button"
+    className="top-avatar"
+    onClick={() => setProfileMenuOpen(open => !open)}
+    aria-label="Open account menu"
+    aria-expanded={profileMenuOpen}
+    title="Account"
+  >
+    {(user?.user_metadata?.full_name || user?.email || "DF")
+      .slice(0, 2)
+      .toUpperCase()}
+  </button>
+
+  {profileMenuOpen && (
+    <div className="account-dropdown">
+      <div className="account-dropdown-info">
+        <strong>
+          {user?.user_metadata?.full_name || "CPAY User"}
+        </strong>
+        <span>{user?.email}</span>
+      </div>
+
+      <button
+        type="button"
+        className="account-dropdown-signout"
+        onClick={() => {
+          setProfileMenuOpen(false);
+          onSignOut();
+        }}
+      >
+        <LogOut size={17} />
+        <span>Sign out</span>
+      </button>
+    </div>
+  )}
+</div>
       </div>
     </header>
   );

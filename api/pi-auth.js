@@ -1,6 +1,7 @@
 
 import { createHash, randomBytes } from "node:crypto";
 import { supabaseAdmin } from "../lib/supabaseAdmin.js";
+import { checkPiAuthRateLimit } from "../lib/piRateLimit.js";
 
 export default async function handler(req, res) {
         res.setHeader("Cache-Control", "no-store");
@@ -10,12 +11,46 @@ export default async function handler(req, res) {
             error: "Method not allowed."
         });
     }
+        // Apply distributed IP-based rate limiting.
+    try {
+        const rateLimit = await checkPiAuthRateLimit(req);
+
+        res.setHeader(
+            "RateLimit-Limit",
+            "10"
+        );
+
+        res.setHeader(
+            "RateLimit-Remaining",
+            String(rateLimit.remaining)
+        );
+
+        if (!rateLimit.success) {
+            const retryAfter = Math.max(
+                1,
+                Math.ceil((rateLimit.reset - Date.now()) / 1000)
+            );
+
+            res.setHeader("Retry-After", String(retryAfter));
+
+            return res.status(429).json({
+                success: false,
+                error: "Too many authentication attempts. Please try again later."
+            });
+        }
+    } catch (error) {
+        console.error("Pi rate-limit service error:", error);
+
+        return res.status(503).json({
+            success: false,
+            error: "Authentication service is temporarily unavailable."
+        });
+    }
 
     let newlyCreatedUserId = null;
 
     try {
-        const { accessToken } = req.body || {};
-
+const { accessToken } = req.body || {};
         if (
             typeof accessToken !== "string" ||
             accessToken.length < 10 ||
@@ -218,7 +253,7 @@ export default async function handler(req, res) {
             }
         }
 
-        return res.status(500).json({
+               return res.status(500).json({
             success: false,
             error: "Unable to complete Pi authentication."
         });
