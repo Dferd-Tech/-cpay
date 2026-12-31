@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { Activity, Play, Volume2, Loader2 } from "lucide-react";
+import { supabase } from "../supabase.js";
 
 export default function VoiceAI() {
     const [text, setText] = useState(
@@ -28,12 +29,28 @@ export default function VoiceAI() {
         setError("");
 
         try {
+            const { data, error: sessionError } =
+                await supabase.auth.getSession();
+
+            if (sessionError) {
+                throw new Error("Unable to verify your session. Please sign in again.");
+            }
+
+            const accessToken = data?.session?.access_token;
+
+            if (!accessToken) {
+                throw new Error("Please sign in to CPAY before generating voice.");
+            }
+
             const response = await fetch("/api/elevenlabs-voice", {
                 method: "POST",
                 headers: {
-                    "Content-Type": "application/json"
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${accessToken}`
                 },
-                body: JSON.stringify({ text: text.trim() })
+                body: JSON.stringify({
+                    text: text.trim()
+                })
             });
 
             if (!response.ok) {

@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { supabase } from "../supabase";
 
 export default function AIResearch() {
     const [query, setQuery] = useState("");
@@ -22,15 +23,29 @@ export default function AIResearch() {
         setSearched(false);
 
         try {
-            const response = await fetch("/api/firecrawl-search", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    query: query.trim()
-                })
-            });
+            const {
+    data: { session },
+    error: sessionError
+} = await supabase.auth.getSession();
+
+if (sessionError) {
+    throw new Error("Unable to verify your login session.");
+}
+
+if (!session?.access_token) {
+    throw new Error("Please sign in to use AI Research.");
+}
+
+const response = await fetch("/api/firecrawl-search", {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${session.access_token}`
+    },
+    body: JSON.stringify({
+        query: query.trim()
+    })
+});
 
             const responseText = await response.text();
 
@@ -43,12 +58,9 @@ try {
     throw new Error("The research API returned an empty or invalid response.");
 }
 
-if (!response.ok) {
+if (!response.ok || !data.success) {
     throw new Error(data.error || "Research request failed.");
 }
-            if (!response.ok || !data.success) {
-                throw new Error(data.error || "Research request failed.");
-            }
 
             setResults(Array.isArray(data.results) ? data.results : []);
             setSearched(true);
