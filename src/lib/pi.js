@@ -1,5 +1,5 @@
 
-const PI_SANDBOX = true;
+const PI_SANDBOX = import.meta.env.VITE_PI_SANDBOX !== "false";
 
 let piInitialized = false;
 
@@ -22,7 +22,9 @@ export function initializePi() {
 
         piInitialized = true;
 
-        console.log("CPAY Pi SDK initialized in Testnet mode.");
+        console.log(
+            `CPAY Pi SDK initialized in ${PI_SANDBOX ? "Testnet" : "Mainnet"} mode.`
+        );
     }
 
     return window.Pi;
