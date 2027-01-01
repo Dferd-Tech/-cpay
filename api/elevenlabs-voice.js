@@ -124,10 +124,27 @@ export default async function handler(req, res) {
             clearTimeout(timeout);
         }
 
-        if (!response.ok) {
+                if (!response.ok) {
+            const providerBody = await response.text();
+
+            let providerDetail = providerBody;
+
+            try {
+                const parsed = JSON.parse(providerBody);
+
+                providerDetail =
+                    parsed?.detail?.message ||
+                    parsed?.detail?.status ||
+                    parsed?.message ||
+                    providerBody;
+            } catch {
+                // Keep the original response text.
+            }
+
             console.error(
                 "ElevenLabs provider error:",
-                response.status
+                response.status,
+                String(providerDetail).slice(0, 1000)
             );
 
             return res.status(502).json({
