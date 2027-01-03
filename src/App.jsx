@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import TransactionHistory from "./components/TransactionHistory.jsx";
 import InvestmentMarketplace from "./components/InvestmentMarketplace";
 import NetworkSelector from "./components/NetworkSelector.jsx";
+import LegalPage from "./LegalPage";
 import {
   LayoutDashboard, Wallet, ArrowLeftRight, ChartNoAxesCombined,
   ShieldCheck, Settings, Bell, ChevronDown, Plus,
@@ -198,6 +199,11 @@ function Dashboard({ user, onSignOut }) {
           <button onClick={() => navigate("Security")}>
             Security centre <ArrowUpRight size={14} />
           </button>
+        </div>
+                <div className="sidebar-legal-links">
+          <a href="/privacy-policy">Privacy Policy</a>
+          <span>·</span>
+          <a href="/terms-of-service">Terms of Service</a>
         </div>
 
         <div className="profile">
@@ -1114,9 +1120,16 @@ function TransactionRows() {
   );
 }
 
+
 // MAIN APPLICATION
 function App() {
   const { user, loading, signOut } = useAuth();
+
+  const path = window.location.pathname.replace(/\/+$/, "").toLowerCase();
+
+  if (path === "/privacy-policy" || path === "/terms-of-service") {
+    return <LegalPage />;
+  }
 
   if (loading) {
     return (

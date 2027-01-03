@@ -35,6 +35,7 @@ export default function PollarStatus() {
                         Pollar configuration failed to load.
                         Check your application settings and network.
                     </p>
+
                     <button onClick={retryConfig}>
                         Retry configuration
                     </button>
@@ -42,7 +43,9 @@ export default function PollarStatus() {
             )}
 
             {configStatus === "ready" && (
-                <WalletButton />
+                <div style={{ marginTop: "16px" }}>
+                    <WalletButton />
+                </div>
             )}
         </div>
     );

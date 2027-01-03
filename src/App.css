@@ -2104,3 +2104,39 @@ button.top-avatar:hover {
         display: grid;
     }
 }
+/* Dashboard legal links */
+
+.sidebar-legal-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 16px 0 4px;
+    font-size: 10px;
+}
+
+.sidebar-legal-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.sidebar-legal-links a:hover {
+    color: var(--green);
+    text-decoration: underline;
+}
+
+.sidebar-legal-links span {
+    color: var(--muted);
+    opacity: 0.7;
+}
+
+:root[data-theme="light"] .sidebar-legal-links a {
+    color: #64748b;
+}
+
+:root[data-theme="light"] .sidebar-legal-links a:hover {
+    color: #087447;
+}

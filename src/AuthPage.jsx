@@ -362,6 +362,17 @@ export default function AuthPage() {
                         Your authentication is managed securely by Supabase.
                     </span>
                 </div>
+                <div className="auth-legal-links">
+    <a href="/privacy-policy">Privacy Policy</a>
+
+    <span>•</span>
+
+    <a href="/terms-of-service">Terms of Service</a>
+</div>
+
+<p className="auth-copyright">
+    © {new Date().getFullYear()} CPAY. All rights reserved.
+</p>
 
             </div>
         </main>

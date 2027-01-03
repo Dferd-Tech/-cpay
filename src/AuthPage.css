@@ -367,3 +367,38 @@
     line-height: 1.6;
     text-align: center;
 }
+/* Legal links and copyright */
+
+.auth-legal-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+    font-size: 11px;
+}
+
+.auth-legal-links a {
+    color: #63786a;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.auth-legal-links a:hover {
+    color: #16834a;
+    text-decoration: underline;
+}
+
+.auth-legal-links span {
+    color: #aab5ad;
+}
+
+.auth-copyright {
+    margin: 10px 0 0;
+    color: #929c95;
+    font-size: 10px;
+    line-height: 1.5;
+    text-align: center;
+}
